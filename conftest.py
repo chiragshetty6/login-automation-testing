@@ -1,7 +1,7 @@
 import pytest
 from selenium import webdriver
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def driver():
     # Start Chrome before each test
     driver = webdriver.Chrome()

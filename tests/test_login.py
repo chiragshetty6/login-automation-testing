@@ -21,5 +21,5 @@ def test_invalid_login(driver):
     login.click_login()
 
     # error = login.get_error_message()
-    error = driver.find_element(By.XPATH, "//div[@class='error-message-container error']").text
+    error = driver.find_element(By.XPATH, "//h3[contains(text(),'Epic sadface: Username and password do not match a')]").text
     assert "Username and password do not match" in error
