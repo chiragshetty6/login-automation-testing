@@ -3,11 +3,12 @@ from selenium import webdriver
 
 @pytest.fixture
 def driver():
-    # Start Chrome before each test
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+    options.add_argument("--incognito")
+    driver = webdriver.Chrome(options)
     driver.maximize_window()
+    driver.implicitly_wait(10)
 
     yield driver
 
-    # Close Chrome after each test
     driver.quit()
